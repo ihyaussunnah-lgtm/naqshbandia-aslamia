@@ -1,0 +1,37 @@
+rules_version = '2';
+// Jamia Masjid Naqshbandia Aslamia. Website visitors can only add a gift note or an enquiry.
+// Everything else needs a staff sign in. Owners are listed here and in js/config.js.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function isOwner() { return signedIn() && email() in ['mustafarazapl@gmail.com']; }
+    function role() { return exists(/databases/$(db)/documents/staff/$(email())) ? get(/databases/$(db)/documents/staff/$(email())).data.role : ''; }
+    function isManager() { return isOwner() || (signedIn() && role() == 'manager'); }
+    function isStaff() { return isManager() || (signedIn() && role() == 'staff'); }
+    function str(v, n) { return v is string && v.size() <= n; }
+
+    // Card gift notes from the donate page. They arrive as "Pledged" until staff match them in SumUp.
+    match /donations/{id} {
+      allow create: if isStaff() || (
+        request.resource.data.status == 'Pledged' && request.resource.data.method == 'Card (SumUp)' &&
+        request.resource.data.amount is number && request.resource.data.amount >= 1 && request.resource.data.amount <= 50000 &&
+        str(request.resource.data.name, 80) && str(request.resource.data.comments, 500) && str(request.resource.data.cause, 20) &&
+        request.resource.data.keys().size() <= 24);
+      allow read, update: if isStaff();
+      allow delete: if isManager();
+    }
+    match /enquiries/{id} {
+      allow create: if isStaff() || (request.resource.data.status == 'New' && request.resource.data.kind in ['madrassah', 'nikah', 'contact'] && request.resource.data.keys().size() <= 14);
+      allow read, update: if isStaff();
+      allow delete: if isManager();
+    }
+    match /donors/{id} { allow read, write: if isStaff(); }
+    match /activity/{id} { allow read, create: if isStaff(); }
+    match /zakat/{id} { allow read: if isStaff(); allow write: if isManager(); }
+    match /staff/{mail} { allow read: if signedIn() && (email() == mail || isStaff()); allow write: if isOwner(); }
+    match /site/{doc} { allow read: if true; allow write: if isManager(); }
+    match /media/{id} { allow read: if true; allow write: if isManager(); }
+    match /admin/{doc} { allow read: if isStaff(); allow write: if isManager(); }
+  }
+}
