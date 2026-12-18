@@ -1,196 +1,328 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jamia Masjid Naqshbandia Aslamia | Bradford</title><link rel="stylesheet" href="/app.css"><meta name="robots" content="index,follow"><link rel="canonical" href="https://naqshbandiaaslamiabradford.org.uk/khatam-reader.html"><meta name="description" content="Interactive Khatam-ul-Khwajagaan reader with Arabic text, repetition counters and adjustable text size.">
-<style id="mosque-hero-rebuild">
-/* The mosque photograph belongs to the hero only. Salah panel is a clean solid surface. */
-.hero.home-hero{
- background:linear-gradient(90deg,rgba(2,34,30,.88),rgba(2,34,30,.38)),url('/assets/masjid-exterior.jpeg') center 45%/cover no-repeat!important;
-}
-.hero.home-hero .hero-prayers{
- background:#0b302c!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.2)!important;
- box-shadow:0 12px 32px rgba(0,0,0,.17)!important;
-}
-.hero.home-hero .hp-list{
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
- gap:7px!important;width:100%!important;max-width:100%!important;overflow:visible!important;
-}
-.hero.home-hero .hp-prayer,.hero.home-hero .hp-prayer:last-child:nth-child(odd){
- display:flex!important;flex-direction:column!important;justify-content:center!important;
- align-items:center!important;text-align:center!important;min-width:0!important;
- width:100%!important;grid-column:auto!important;grid-row:auto!important;
- padding:12px 3px!important;gap:7px!important;box-sizing:border-box!important;
-}
-.hero.home-hero .hp-prayer small{font-size:11px!important;line-height:1.15!important}
-.hero.home-hero .hp-prayer strong{font-size:clamp(14px,1.8vw,21px)!important;line-height:1.15!important;margin:0!important}
-.hero.home-hero .hp-prayer .hp-begin{font-size:10px!important;line-height:1.2!important}
-.hero.home-hero .hp-prayer .hp-begin b{font-size:clamp(13px,1.6vw,18px)!important;line-height:1.2!important}
-@media(max-width:800px){
- .hero.home-hero{min-height:0!important}
- .hero.home-hero > .wrap:first-child{
-   display:flex!important;flex-direction:column!important;align-items:stretch!important;
-   width:100%!important;max-width:100%!important;min-width:0!important;
-   padding:30px 14px 34px!important;gap:20px!important;box-sizing:border-box!important;
- }
- .hero.home-hero > .wrap:first-child > .hero-copy,
- .hero.home-hero > .wrap:first-child > .hero-prayers{
-   position:static!important;float:none!important;transform:none!important;
-   display:block!important;flex:0 0 auto!important;align-self:stretch!important;
-   width:100%!important;max-width:100%!important;min-width:0!important;
-   margin:0!important;box-sizing:border-box!important;grid-column:auto!important;grid-row:auto!important;
- }
- .hero.home-hero .hero-copy h1{font-size:clamp(34px,9vw,48px)!important;line-height:1.08!important}
- .hero.home-hero .hero-copy p{max-width:100%!important}
- .hero.home-hero .hero-prayers{padding:15px 10px!important;border-radius:18px!important}
- .hero.home-hero .hero-prayers h3{font-size:clamp(19px,5.3vw,24px)!important;margin:12px 0!important}
- .hero.home-hero .hp-top{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
- .hero.home-hero .hp-list{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:4px!important;width:100%!important;min-width:0!important;max-width:100%!important;
- }
- .hero.home-hero .hp-prayer,.hero.home-hero .hp-prayer:last-child:nth-child(odd){
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;grid-column:auto!important;grid-row:auto!important;
-  padding:10px 1px!important;gap:5px!important;border-radius:9px!important;
-  min-width:0!important;width:100%!important;
- }
- .hero.home-hero .hp-prayer small{font-size:clamp(9px,2.45vw,11px)!important;white-space:nowrap!important}
- .hero.home-hero .hp-prayer strong{font-size:clamp(13px,3.9vw,18px)!important;white-space:nowrap!important}
- .hero.home-hero .hp-prayer .hp-begin{font-size:9px!important;white-space:nowrap!important}
- .hero.home-hero .hp-prayer .hp-begin b{font-size:clamp(12px,3.4vw,16px)!important;white-space:nowrap!important}
- .hero.home-hero .hp-footer{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
-}
-</style>
-<style id="hero-width-final-fix">
-@media(max-width:800px){
-section.hero.home-hero > .wrap {display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;grid-template-columns:none!important;gap:18px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:24px 14px 30px!important;box-sizing:border-box!important}
-section.hero.home-hero > .wrap > .hero-copy,section.hero.home-hero > .wrap > .hero-prayers {display:block!important;position:static!important;float:none!important;clear:both!important;flex:none!important;align-self:stretch!important;justify-self:stretch!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;transform:none!important}
-section.hero.home-hero .hero-copy p{width:100%!important;max-width:100%!important;font-size:15px!important;line-height:1.55!important}
-section.hero.home-hero .hero-copy h1{width:100%!important;max-width:100%!important;font-size:clamp(36px,9vw,48px)!important;line-height:1.08!important}
-section.hero.home-hero .hero-prayers{padding:15px 10px!important;border-radius:18px!important;background:#0b302c!important;background-image:none!important}
-section.hero.home-hero .hero-prayers h3{font-size:22px!important;line-height:1.15!important;margin:10px 0 13px!important}
-section.hero.home-hero .hp-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;width:100%!important;max-width:100%!important;padding:0!important}
-section.hero.home-hero .hp-list .hp-prayer,section.hero.home-hero .hp-list .hp-prayer:last-child:nth-child(odd){display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:9px 1px!important;gap:5px!important;border-radius:9px!important;box-sizing:border-box!important}
-section.hero.home-hero .hp-prayer small{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.1!important;white-space:nowrap!important}
-section.hero.home-hero .hp-prayer strong{font-size:clamp(14px,4.2vw,19px)!important;line-height:1.15!important;white-space:nowrap!important}
-section.hero.home-hero .hp-prayer .hp-begin{font-size:9px!important;line-height:1.2!important;white-space:nowrap!important}
-section.hero.home-hero .hp-prayer .hp-begin b{font-size:clamp(12px,3.4vw,16px)!important;white-space:nowrap!important}
-section.hero.home-hero .hp-top,section.hero.home-hero .hp-footer{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
-}
-</style>
-<style id="home-layout-rebuild">
-@media(max-width:800px){
-section.hero.home-hero{min-height:0!important;background:linear-gradient(180deg,#082c25df,#082c25cc),url('/assets/masjid-exterior.jpeg') center/cover!important}
-section.hero.home-hero .wrap.home-hero-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:30px 16px!important;gap:22px!important;grid-template-columns:none!important}
-section.hero.home-hero .wrap.home-hero-inner>.hero-copy,section.hero.home-hero .wrap.home-hero-inner>.hero-prayers{display:block!important;position:static!important;float:none!important;flex:none!important;grid-column:auto!important;grid-row:auto!important;align-self:stretch!important;justify-self:stretch!important;transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
-section.hero.home-hero .hero-copy h1{font-family:'DM Sans',sans-serif!important;font-size:clamp(32px,8vw,43px)!important;line-height:1.13!important;font-weight:700!important;max-width:100%!important}
-section.hero.home-hero .hero-copy p{max-width:100%!important;font-size:15px!important;line-height:1.6!important}
-section.hero.home-hero .wrap.home-hero-inner>.hero-prayers{background:#e4f5c5!important;background-image:none!important;padding:18px 14px!important;border:0!important;border-radius:22px!important;color:#17392c!important}
-section.hero.home-hero .hero-prayers .hp-date{color:#3b5b47!important;font-size:12px!important}
-section.hero.home-hero .hero-prayers .hp-next{background:#17392c!important;color:#e4f5c5!important}
-section.hero.home-hero .hero-prayers h3{font-family:'DM Sans',sans-serif!important;font-size:23px!important;font-weight:700!important;color:#17392c!important;margin:12px 0!important}
-section.hero.home-hero .hero-prayers .hp-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;overflow:visible!important;width:100%!important;max-width:100%!important}
-section.hero.home-hero .hero-prayers .hp-list>.hp-prayer{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;min-height:96px!important;padding:12px!important;gap:5px!important;text-align:left!important;background:white!important;border:0!important;border-radius:14px!important;box-sizing:border-box!important}
-section.hero.home-hero .hero-prayers .hp-list>.hp-prayer:last-child:nth-child(odd){grid-column:1/-1!important;min-height:78px!important}
-section.hero.home-hero .hero-prayers .hp-list>.hp-prayer.upcoming{background:#17392c!important}
-section.hero.home-hero .hero-prayers .hp-prayer small{font-size:12px!important;color:#3b5b47!important;text-align:left!important}
-section.hero.home-hero .hero-prayers .hp-prayer strong{font-size:clamp(21px,6vw,28px)!important;color:#17392c!important;text-align:left!important;margin:0!important}
-section.hero.home-hero .hero-prayers .hp-prayer .hp-begin{font-size:11px!important;color:#647567!important;text-align:left!important}
-section.hero.home-hero .hero-prayers .hp-prayer .hp-begin b{font-size:12px!important}
-section.hero.home-hero .hero-prayers .hp-prayer.upcoming small,section.hero.home-hero .hero-prayers .hp-prayer.upcoming strong,section.hero.home-hero .hero-prayers .hp-prayer.upcoming .hp-begin{color:#e4f5c5!important}
-section.hero.home-hero .hero-prayers .hp-footer,section.hero.home-hero .hero-prayers .hp-footer a{color:#17392c!important}
-}
-</style>
-<style id="dars-community-style">.masjid-updates{margin:34px auto}.masjid-update-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.masjid-update-grid article{border:1px solid #e3e5dc;border-radius:19px;overflow:hidden;background:#fff}.masjid-update-grid img{display:block;width:100%;max-height:440px;object-fit:contain;background:#f5f4ee}.masjid-update-grid .update-body{padding:22px}.masjid-update-grid h3{font-size:25px;margin:8px 0 12px}.masjid-update-grid p{line-height:1.65}.dars-calendar-tag{color:#075444!important;background:#e6f2e8;border-radius:5px;padding:2px 3px;display:block;font-size:9px!important}.calendar-event.dars-event{border-top:1px solid #e2e8df;padding-top:15px;margin-top:15px}@media(max-width:700px){.masjid-update-grid{grid-template-columns:1fr}.masjid-update-grid img{max-height:370px}.masjid-update-grid .update-body{padding:18px}}</style><style id="donations-page-v2">
-.donate-intro{background:#0a362f;color:white;padding:64px 0 80px}.donate-intro .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.donate-intro h1{font-size:clamp(44px,6vw,76px);line-height:1.05;margin:15px 0 22px}.donate-intro p{font-size:17px;line-height:1.7;max-width:610px;color:#e2eee5}.donate-intro img{width:100%;max-height:380px;object-fit:cover;border-radius:20px}.donation-panel{max-width:1080px;margin:-40px auto 0;position:relative;background:white;border-radius:24px;box-shadow:0 20px 60px #0b35271e;padding:30px}.donation-panel h2{font-size:32px;margin:0 0 12px}.donation-kicker{font-size:12px;letter-spacing:2px;color:#a65940;font-weight:700;text-transform:uppercase}.fund-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0 26px}.fund-option{background:#f5f8f1;border:2px solid #e2e9df;border-radius:15px;padding:15px 9px;text-align:center;color:#173b32;min-height:105px}.fund-option strong{display:block;font-size:15px;line-height:1.25;margin:9px 0 0}.fund-option[aria-pressed="true"]{background:#e1f2c5;border-color:#176147}.fund-option svg{width:23px;height:23px}.donate-details{display:grid;grid-template-columns:1fr 1fr;gap:24px}.donate-details h3{font:700 20px 'DM Sans',sans-serif;margin:0 0 12px}.donation-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.donation-amounts button{padding:15px 5px;border-radius:12px;border:1px solid #c9d8cc;background:#fff;color:#14382d;font-weight:700}.donation-amounts button[aria-pressed="true"]{background:#14382d;color:white}.donate-details label{display:block;font-size:13px;font-weight:600;margin:13px 0 6px}.donate-details input{width:100%;padding:13px;border-radius:10px;border:1px solid #bccfc2;font:inherit}.donation-bank{background:#f1f6eb;border-radius:18px;padding:20px}.donation-bank dl{margin:10px 0}.donation-bank dt{font-size:12px;color:#526d5b;margin-top:13px}.donation-bank dd{margin:3px 0;font-weight:700;font-size:19px;overflow-wrap:anywhere}.donation-bank button{border:1px solid #adc5ae;border-radius:9px;background:white;padding:9px 12px;margin:8px 6px 0 0;font-size:12px}.donation-bank p{font-size:12px;line-height:1.6;color:#476152}.donation-action{margin-top:16px;padding:15px;background:#ffdf75;border-radius:13px;color:#173b32;font-weight:700;line-height:1.5}.donation-funds-info{padding:65px 0}.donation-funds-info h2{font-size:42px}.fund-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.fund-cards article{padding:26px;border-radius:18px;background:white;border:1px solid #e6e8df}.fund-cards article h3{font-size:25px;margin:0 0 12px}.fund-cards article p{line-height:1.7;color:#4d665b;margin:0}.fund-cards article:last-child{grid-column:1/-1}.donation-disclaimer{background:#e9f1e5;padding:24px;border-radius:16px;margin:24px 0;line-height:1.65}.donate-footer-note{text-align:center;padding:12px 0 60px;font-size:13px;color:#5b7164}
-@media(max-width:760px){.donate-intro{padding:35px 0 70px}.donate-intro .wrap{display:block;padding:0 18px}.donate-intro h1{font-size:43px}.donate-intro img{display:none}.donation-panel{margin:-35px 12px 0;padding:18px;border-radius:20px}.donation-panel h2{font-size:26px}.fund-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fund-option{min-height:82px;padding:12px 6px}.fund-option strong{font-size:13px}.fund-option:last-child{grid-column:1/-1}.donate-details{grid-template-columns:1fr}.donation-amounts button{padding:13px 2px}.donation-funds-info{padding:44px 0}.donation-funds-info h2{font-size:32px}.fund-cards{grid-template-columns:1fr}.fund-cards article:last-child{grid-column:auto}}
-</style>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khatam-ul-Khawajaghan an-Naqshbandiyya | Jamia Masjid Naqshbandia Aslamia Bradford</title>
+<meta name="description" content="Recite the Khatam-ul-Khawajaghan of the Naqshbandi order with a counter for every recitation: the Dhikr Majaalis after Maghrib and after Fajr, with Arabic, transliteration and translation, and the Golden Chain.">
+<link rel="canonical" href="https://naqshbandiaaslamiabradford.org.uk/khatam-reader.html">
+<meta property="og:title" content="Khatam-ul-Khawajaghan an-Naqshbandiyya">
+<meta property="og:description" content="Dhikr Majaalis after Maghrib and Fajr, with a counter for every recitation. Jamia Masjid Naqshbandia Aslamia, Bradford.">
+<meta property="og:image" content="https://naqshbandiaaslamiabradford.org.uk/assets/khatam/cover.webp">
+<meta name="theme-color" content="#F2EFE8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/digitalkhatt-indopak.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Homepage: independent full-width salah section, not a narrow overlay in the hero */
-.hero.home-hero .home-hero-inner{display:block!important;grid-template-columns:none!important;max-width:1180px!important}
-.hero.home-hero .hero-copy{width:100%!important;max-width:850px!important}
-.home-salah-section{background:#f8f8f1;padding:0 18px 46px}
-.home-salah-section .salah-container{max-width:1120px;margin:-22px auto 0;position:relative;z-index:2}
-.home-salah-section .hero-prayers{width:100%!important;max-width:none!important;min-width:0!important;background:#e6f4c7!important;color:#173b2c!important;border:0!important;border-radius:24px!important;box-shadow:0 14px 34px #18352b18!important;padding:24px!important}
-.home-salah-section .hp-date{color:#48634c!important}
-.home-salah-section .hp-next{background:#173b2c!important;color:#fff!important}
-.home-salah-section .hero-prayers h3{color:#173b2c!important;font:700 clamp(24px,4vw,34px)/1.15 Arial,sans-serif!important;margin:14px 0 20px!important}
-.home-salah-section .hp-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;overflow:visible!important}
-.home-salah-section .hp-prayer{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;background:white!important;color:#173b2c!important;border-radius:16px!important;padding:16px!important;min-height:146px!important;text-align:left!important}
-.home-salah-section .hp-prayer.upcoming{background:#193e30!important;color:#fff!important}
-.home-salah-section .hp-prayer strong{font-size:clamp(23px,3.4vw,34px)!important;line-height:1.2!important;white-space:nowrap!important}
-.home-salah-section .hp-prayer small{font-size:14px!important}
-.home-salah-section .hp-begin{display:block!important;color:inherit!important;font-size:12px!important;margin-top:8px!important;line-height:1.3!important}
-.home-salah-section .hp-begin b{color:inherit!important;font-size:16px!important}
-.home-salah-section .hp-footer{color:#173b2c!important}
-.home-salah-section .hp-footer a{color:#173b2c!important}
-@media(max-width:650px){
- .home-salah-section{padding:0 14px 28px!important}
- .home-salah-section .salah-container{margin:-10px auto 0!important}
- .home-salah-section .hero-prayers{padding:18px 14px!important}
- .home-salah-section .hp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- .home-salah-section .hp-prayer{min-height:122px!important;padding:13px!important}
- .home-salah-section .hp-prayer strong{font-size:26px!important}
- .home-salah-section .hp-prayer:last-child{grid-column:span 2!important}
- .home-salah-section .hp-top{display:flex!important;flex-wrap:wrap!important}
- .hero.home-hero .wrap{padding-bottom:52px!important}
+@font-face{font-family:"DigitalKhatt IndoPak";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/digitalkhatt-indopak.woff2) format("woff2")}
+:root{
+ --bg:#F2EFE8;--card:#FBFAF6;--ink:#23201C;--muted:#6B655E;--line:#E4DED2;--soft:#ECE7DC;
+ --green:#064B41;--green2:#0C6B5B;--gold:#C9A24B;--gold2:#F1B83A;--goldsoft:#F7E8C2;--maroon:#8E1C2A;
+ --quran:#D3DFC8;--durood:#F6E2A9;--name:#DCD5F2;--dhikr:#CFE0EC;--dua:#F0D3CC;
+ --quranI:#33402D;--duroodI:#5A4510;--nameI:#39344F;--dhikrI:#2C3A44;--duaI:#4A3632;
+ --ar:"DigitalKhatt IndoPak","Lateef","Amiri","Traditional Arabic",serif;
+ --sans:"Urbanist",ui-rounded,"Segoe UI",system-ui,sans-serif;
+ --arsize:1;--shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(35,32,28,.35);
+ --img:none;
 }
-</style>
-<style>
-/* Compact Salah timetable in the site's emerald, cream and gold palette */
-.home-salah-section{background:#f8f7f1!important;padding:0 16px 32px!important}
-.home-salah-section .salah-container{max-width:1000px!important;margin:-18px auto 0!important}
-.home-salah-section .hero-prayers{background:#f2f4e9!important;color:#173d31!important;border:1px solid #dbe4d8!important;border-radius:20px!important;box-shadow:0 12px 30px #173d3116!important;padding:18px 20px!important}
-.home-salah-section .hero-prayers h3{font-family:Georgia,serif!important;font-size:clamp(21px,2.4vw,27px)!important;margin:8px 0 14px!important}
-.home-salah-section .hp-date{font-size:13px!important}
-.home-salah-section .hp-next{background:#f8d975!important;color:#173d31!important;font-size:12px!important;padding:7px 10px!important}
-.home-salah-section .hp-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
-.home-salah-section .hp-prayer,.home-salah-section .hp-prayer:last-child{grid-column:auto!important;min-height:104px!important;padding:11px 12px!important;border-radius:12px!important;background:#fff!important;color:#173d31!important;align-items:flex-start!important}
-.home-salah-section .hp-prayer.upcoming{background:#173d31!important;color:#fff!important}
-.home-salah-section .hp-prayer small{font-size:12px!important}
-.home-salah-section .hp-prayer strong{font-size:clamp(20px,2.5vw,27px)!important;line-height:1.1!important}
-.home-salah-section .hp-begin{font-size:11px!important;margin-top:5px!important}
-.home-salah-section .hp-begin b{font-size:13px!important}
-.home-salah-section .hp-footer{margin-top:12px!important;font-size:12px!important}
-@media(max-width:650px){
-.home-salah-section{padding:0 12px 24px!important}
-.home-salah-section .hero-prayers{padding:14px 12px!important}
-.home-salah-section .hp-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
-.home-salah-section .hp-prayer,.home-salah-section .hp-prayer:last-child{grid-column:auto!important;min-height:92px!important;padding:9px!important}
-.home-salah-section .hp-prayer strong{font-size:21px!important}
-.home-salah-section .hp-begin b{font-size:12px!important}
-.home-salah-section .hp-top{gap:8px!important}
-.home-salah-section .hero-prayers h3{font-size:23px!important;margin:8px 0 12px!important}
+:root[data-theme="dark"]{
+ --bg:#11130F;--card:#1B1E19;--ink:#F1ECE1;--muted:#A9A395;--line:#2E322B;--soft:#242822;
+ --green:#7FC4AE;--green2:#9ED7C4;--gold:#E0B95C;--gold2:#F1B83A;--goldsoft:#3B3320;--maroon:#E58A8F;
+ --quran:#2D3828;--durood:#3E3518;--name:#302B45;--dhikr:#243039;--dua:#3D2C29;
+ --quranI:#D3DFC8;--duroodI:#F6E2A9;--nameI:#DCD5F2;--dhikrI:#CFE0EC;--duaI:#F0D3CC;
+ --shadow:0 10px 30px -18px rgba(0,0,0,.8);--img:invert(.9) hue-rotate(180deg) brightness(1.05);
 }
-</style><style>
-/* Final overrides: compact, legible prayer tiles */
-.home-salah-section .hero-prayers{background:#e8eddf!important;padding:14px!important;border-radius:20px!important;box-shadow:0 8px 22px #102c2110!important}
-.home-salah-section .hero-prayers h3{font-size:clamp(22px,3vw,28px)!important;margin:8px 0 12px!important}
-.home-salah-section .hp-list{gap:8px!important}
-.home-salah-section .hp-prayer,.home-salah-section .hp-prayer:last-child{background:#fafbf7!important;color:#173d31!important;min-height:94px!important;padding:10px!important;gap:5px!important;border-radius:12px!important}
-.home-salah-section .hp-prayer.upcoming{background:#183e31!important;color:#fff!important}
-.home-salah-section .hp-prayer small,.home-salah-section .hp-prayer strong,.home-salah-section .hp-prayer .hp-begin,.home-salah-section .hp-prayer .hp-begin b{color:#173d31!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
-.home-salah-section .hp-prayer.upcoming small,.home-salah-section .hp-prayer.upcoming strong,.home-salah-section .hp-prayer.upcoming .hp-begin,.home-salah-section .hp-prayer.upcoming .hp-begin b{color:#fff!important;opacity:1!important;visibility:visible!important}
-.home-salah-section .hp-prayer strong{font-size:clamp(21px,2.5vw,27px)!important;line-height:1.15!important}
-.home-salah-section .hp-begin{margin-top:0!important;font-size:11px!important}
-.home-salah-section .hp-begin b{font-size:13px!important}
-@media(max-width:650px){
-.home-salah-section .hp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-.home-salah-section .hp-prayer,.home-salah-section .hp-prayer:last-child{grid-column:auto!important;min-height:91px!important;padding:10px!important}
-.home-salah-section .hp-prayer:last-child{grid-column:span 2!important;min-height:76px!important}
-.home-salah-section .hp-prayer strong{font-size:23px!important}
-.home-salah-section .hero-prayers{padding:14px!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 12px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.back img{width:30px;height:30px;border-radius:9px;background:#fff;padding:2px;object-fit:contain}
+.ttl{margin-right:auto;font-weight:700;font-size:15px;opacity:0;transform:translateY(4px);transition:.25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top.sc .ttl{opacity:1;transform:none}
+.ib{width:44px;height:44px;border-radius:999px;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{text-align:center;padding:22px 0 8px;position:relative}
+.hero .frame{position:relative;border-radius:30px;padding:26px 18px 30px;background:
+ radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--goldsoft) 70%,transparent),transparent 70%),var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hero .frame::before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:22px;pointer-events:none}
+.hero .frame::after{content:"";position:absolute;inset:15px;border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);border-radius:18px;pointer-events:none}
+.corner{position:absolute;width:64px;height:64px;color:var(--gold);opacity:.85}
+.corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px;transform:scaleX(-1)}.corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1)}
+.cal{display:block;margin:6px auto 4px;width:min(78%,420px);height:auto}
+:root[data-theme="dark"] .cal.red{filter:brightness(1.6) saturate(.9)}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:700;font-size:clamp(28px,7vw,44px);line-height:1.06;letter-spacing:-.025em;margin:10px 0 8px;color:var(--green)}
+h1 small{display:block;font-size:.58em;font-weight:600;letter-spacing:.02em;color:var(--ink);margin-top:6px}
+.lead{max-width:34em;margin:0 auto;color:var(--muted);font-size:15.5px}
+.by{margin:16px auto 0;font-size:13.5px;color:var(--muted)}
+.by b{display:block;color:var(--ink);font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:18px auto 0;max-width:280px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.rule::after{background:linear-gradient(270deg,transparent,currentColor)}
+.rule svg{width:22px;height:22px}
+
+/* tabs */
+.tabs{position:sticky;top:62px;z-index:35;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px 6px;font-weight:700;font-size:14px;color:var(--muted);transition:.2s;line-height:1.15}
+.seg button small{display:block;font-weight:600;font-size:11px;opacity:.8;margin-top:2px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.bar{height:4px;border-radius:9px;background:var(--soft);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold2));border-radius:9px;transition:width .4s}
+
+/* section intro */
+.intro{text-align:center;margin:8px 0 18px;padding:24px 18px;border-radius:26px;background:var(--card);box-shadow:var(--shadow)}
+.intro img{width:min(82%,380px);height:auto;filter:var(--img)}
+.intro h2{margin:8px 0 2px;font-size:22px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.intro p{margin:2px 0;color:var(--muted);font-size:14.5px}
+.intro .when{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--goldsoft);color:var(--ink);font-weight:700;font-size:13.5px}
+.intro .stat{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* cards */
+.card{position:relative;background:var(--card);border-radius:26px;box-shadow:var(--shadow);margin:0 0 14px;padding:18px 18px 16px;scroll-margin-top:150px;transition:box-shadow .3s,transform .3s;border:1.5px solid transparent}
+.card.cur{border-color:color-mix(in srgb,var(--gold2) 70%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold2) 14%,transparent),var(--shadow)}
+.card.done{opacity:.72}
+.card.done .ar{opacity:.75}
+.hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.num{flex:none;font-size:12px;font-weight:800;color:var(--muted);min-width:24px;padding-top:4px}
+.hd h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.25;flex:1}
+.hd h3 small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.chip{flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.k-quran .chip{background:var(--quran);color:var(--quranI)}.k-durood .chip{background:var(--durood);color:var(--duroodI)}.k-name .chip{background:var(--name);color:var(--nameI)}.k-dhikr .chip{background:var(--dhikr);color:var(--dhikrI)}.k-dua .chip{background:var(--dua);color:var(--duaI)}
+.card::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;opacity:.9}
+.k-quran::before{background:var(--quran)}.k-durood::before{background:var(--durood)}.k-name::before{background:var(--name)}.k-dhikr::before{background:var(--dhikr)}.k-dua::before{background:var(--dua)}
+.ar{font-family:var(--ar);direction:rtl;text-align:center;font-size:calc(34px * var(--arsize));line-height:2.15;margin:10px 0 4px;color:var(--ink);word-spacing:.04em}
+.ar.big{font-size:calc(40px * var(--arsize))}
+.ar .ln{display:block}
+.ar .bism{display:block;font-size:.82em;color:var(--green);margin-bottom:2px}
+.ay{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin:0 .18em;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font:700 .42em/1 var(--sans);vertical-align:.35em}
+.tr{text-align:center;font-style:italic;color:var(--muted);font-size:15px;line-height:1.55;margin:4px 2px 8px}
+.en{text-align:center;font-size:15.5px;line-height:1.6;margin:0 2px 12px;white-space:pre-line}
+body.hide-tr .tr,body.hide-en .en{display:none}
+.ctr{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{position:relative;overflow:hidden;border:0;border-radius:999px;min-width:150px;padding:12px 22px;background:var(--green);color:#fff;font-weight:800;font-size:15.5px;letter-spacing:.01em;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--green) 80%,transparent)}
+:root[data-theme="dark"] .pill{color:#0d1612}
+.pill i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--gold2),#ffd77a);transition:width .25s}
+.pill span{position:relative}
+.pill:active{transform:scale(.97)}
+.done .pill{background:var(--gold2);color:#3a2a05}
+.sm{border:0;border-radius:999px;padding:9px 13px;background:var(--soft);font-weight:700;font-size:13px;color:var(--muted)}
+.tick{display:none;position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:var(--gold2);color:#3a2a05;place-items:center}
+.done .tick{display:grid}.done .chip{display:none}
+.tick svg{width:15px;height:15px;stroke:currentColor;stroke-width:3;fill:none}
+
+/* golden chain */
+.chain h2{text-align:center}
+.pic{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:18px 14px;margin:0 0 14px;text-align:center}
+.pic img{width:100%;height:auto;display:block;filter:var(--img);cursor:zoom-in}
+.pic .cap{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.pic .head{width:min(70%,360px);margin:6px auto 14px}
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(10,12,10,.92);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+.zoom.on{display:block}
+.zoom img{width:180%;max-width:none;display:block;margin:70px auto 30px;background:#FBFAF6;border-radius:12px;padding:16px}
+@media(min-width:900px){.zoom img{width:1200px}}
+.zoom button{position:fixed;top:14px;right:14px;z-index:81;border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:#fff;color:#111}
+
+/* end */
+.end{text-align:center;padding:24px 0 8px}
+.end img{width:150px;height:auto}
+:root[data-theme="dark"] .end img{filter:brightness(1.3)}
+.end p{color:var(--muted);font-size:14px;max-width:30em;margin:8px auto}
+.foot{margin-top:26px;padding:22px 0 10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+.foot a{color:var(--ink)}
+.saff{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin-top:8px}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px rgba(20,18,14,.45),0 0 0 1px var(--line);transition:transform .3s,opacity .3s}
+.dock.off{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.dock .tx{flex:1;min-width:0;line-height:1.25}
+.dock .tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .tx span{font-size:12.5px;color:var(--muted);font-weight:600}
+.dock .mini{height:4px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}.dock .mini i{display:block;height:100%;background:var(--gold2);width:0;transition:width .2s}
+.tap{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffd77a,var(--gold2) 60%,#d99a14);color:#3a2a05;font-weight:800;font-size:13px;box-shadow:0 10px 22px -8px rgba(217,154,20,.75),0 0 0 6px color-mix(in srgb,var(--gold2) 18%,transparent);display:grid;place-items:center;line-height:1.05}
+.tap:active{transform:scale(.94)}
+.tap b{font-size:20px;display:block}
+
+/* settings sheet */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:70;background:var(--card);border-radius:28px 28px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .3s;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h4{margin:0 0 12px;font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-weight:600}
+.row input[type=range]{width:55%;accent-color:var(--green)}
+.sw{position:relative;width:50px;height:30px;border-radius:999px;border:0;background:var(--soft);transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.sw[aria-checked="true"]{background:var(--green)}.sw[aria-checked="true"]::after{left:23px}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.3);display:none}.scrim.on{display:block}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-10px);z-index:90;background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+:root[data-theme="dark"] .toast{color:#0d1612}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.card{padding:22px 26px 20px}.ar{font-size:calc(38px * var(--arsize))}.ar.big{font-size:calc(46px * var(--arsize))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+ <a class="back" href="/adhkar.html" aria-label="Back to the masjid website"><img src="https://static.wixstatic.com/media/422d9c_36547b3f16914ffa978b08192faa5257~mv2.png" alt="">Masjid</a>
+ <div class="ttl">Khatam-ul-Khawajaghan</div>
+ <button class="ib" id="themeBtn" aria-label="Switch light or dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg></button>
+ <button class="ib" id="setBtn" aria-label="Reading settings">Aa</button>
+</div></header>
+
+<main class="wrap">
+ <section class="hero"><div class="frame">
+  <svg class="corner tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V18C4 10 10 4 18 4h42" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 54V22c0-7 5-12 12-12h32" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M18 18c6-1 10 3 9 9-5 1-10-3-9-9z" fill="currentColor" opacity=".55"/><circle cx="31" cy="31" r="2.2" fill="currentColor"/></svg>
+  <svg class="corner tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V18C4 10 10 4 18 4h42" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 54V22c0-7 5-12 12-12h32" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M18 18c6-1 10 3 9 9-5 1-10-3-9-9z" fill="currentColor" opacity=".55"/><circle cx="31" cy="31" r="2.2" fill="currentColor"/></svg>
+  <svg class="corner bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V18C4 10 10 4 18 4h42" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 54V22c0-7 5-12 12-12h32" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M18 18c6-1 10 3 9 9-5 1-10-3-9-9z" fill="currentColor" opacity=".55"/><circle cx="31" cy="31" r="2.2" fill="currentColor"/></svg>
+  <svg class="corner br" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60V18C4 10 10 4 18 4h42" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 54V22c0-7 5-12 12-12h32" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M18 18c6-1 10 3 9 9-5 1-10-3-9-9z" fill="currentColor" opacity=".55"/><circle cx="31" cy="31" r="2.2" fill="currentColor"/></svg>
+  <img class="cal red" src="/assets/khatam/cover.webp" alt="Wa la dhikrullaahi akbar: and the remembrance of Allaah is greater" width="1000" height="760">
+  <div class="kick">The Naqshbandi Sufi Order</div>
+  <h1>Khatam-ul-Khawajaghan<small>an-Naqshbandiyya</small></h1>
+  <p class="lead">Practices of the Masters of Wisdom of the Most Distinguished Naqshbandi Sufi Order. Tap the counter as you recite and the reader keeps your place.</p>
+  <p class="by">Prepared on the instructions of<b>Khawajah Sufi Riaz Ahmad</b>An-Naqshbandi Mujaddidi Aslami</p>
+  <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.4-.7z" fill="currentColor" opacity=".9"/></svg></div>
+ </div></section>
+
+ <nav class="tabs" aria-label="Sections"><div class="seg" role="tablist">
+  <button role="tab" data-tab="maghrib">After Maghrib<small id="pm"></small></button>
+  <button role="tab" data-tab="fajr">After Fajr<small id="pf"></small></button>
+  <button role="tab" data-tab="chain">Golden Chain<small>Shajrah</small></button>
+ </div><div class="bar"><i id="bar"></i></div></nav>
+
+ <div id="view"></div>
+
+ <section class="end">
+  <img src="/assets/khatam/hu.webp" alt="Hu" width="604" height="538">
+  <p>May Allaah accept our remembrance, and grant us the company and the blessings of the Masters of the Naqshbandi way.</p>
+ </section>
+ <footer class="foot">
+  <div><b>Jamia Masjid Naqshbandia Aslamia</b> · 63 Tile Street, Bradford BD8 8NX</div>
+  <div>Text from the <a href="https://www.aslami.co.uk/images/docs/KHATAMrevisedwitharabicfulm_e1_-_NUa.pdf" target="_blank" rel="noopener">Khatam-ul-Khawajaghan booklet</a>. Your counts are kept on this device only.</div>
+  <div><a href="/">Back to the masjid website</a> · <a href="/events.html">Zikr gatherings</a></div>
+  <a class="saff" href="https://saff.kimya.co.uk/" target="_blank" rel="noopener"><svg viewBox="0 0 120 80" width="30" height="20" aria-hidden="true"><rect width="120" height="80" rx="16" fill="#0B1F1A"/><g fill="#F6F1E7" opacity=".5"><rect x="12" y="14" width="14" height="52" rx="7"/><rect x="32" y="14" width="14" height="52" rx="7"/><rect x="74" y="14" width="14" height="52" rx="7"/><rect x="94" y="14" width="14" height="52" rx="7"/></g><rect x="53" y="14" width="14" height="52" rx="7" fill="#C9A24B"/></svg><span>Powered by <b>saff</b> by Kimya</span></a>
+ </footer>
+</main>
+
+<div class="dock off" id="dock"><div class="tx"><b id="dn">Begin</b><span id="dc"></span><div class="mini"><i id="dm"></i></div></div><button class="tap" id="tap" aria-label="Count one recitation"><span><b>+1</b>Tap</span></button></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Reading settings"><div class="grab"></div><h4>Reading settings</h4>
+ <div class="row"><span>Arabic size</span><input type="range" id="sz" min="0.75" max="1.6" step="0.05"></div>
+ <div class="row"><span>Transliteration</span><button class="sw" id="swTr" role="switch"></button></div>
+ <div class="row"><span>Translation</span><button class="sw" id="swEn" role="switch"></button></div>
+ <div class="row"><span>Dark mode</span><button class="sw" id="swDk" role="switch"></button></div>
+ <div class="row"><span>Start this sitting again</span><button class="sm" id="reset">Reset counts</button></div>
+</div>
+<div class="zoom" id="zoom"><button id="zx">Close</button><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const K={"bism": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "maghrib": [{"t": "Sura tul-Faatihah", "n": 7, "k": "quran", "bism": true, "ayat": ["اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "الرَّحْمٰنِ الرَّحِيْمِ", "مٰلِكِ يَوْمِ الدِّيْنِ", "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ", "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ", "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ"], "tr": "Bismillaahir Rahmaanir Raheem. Alhamdu lillaahi Rabbil ‘aalameen. Ar-Rahmaanir Raheem. Maaliki yawmid-deen. Iyyaaka na‘budu wa iyyaaka nasta‘een. Ihdinas-siraatal mustaqeem. Siraatal-ladheena an‘amta ‘alayhim, ghayril maghdoobi ‘alayhim wa lad-daalleen.", "en": "In the Name of Allaah, the All-Merciful, the All-Compassionate.\nAll Praise be to Allaah, Lord of the Worlds.\nThe All-Merciful, the All-Compassionate.\nMaster of the Day of Judgment.\nYou alone we worship, and You alone we ask for help.\nGuide us in the Straight Path.\nThe Path of those on whom You have bestowed Your Grace,\nThose whose portion is not wrath and who go not astray."}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"t": "Sura tul-Inshirah", "n": 79, "k": "quran", "bism": true, "ayat": ["اَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "وَوَضَعْنَا عَنْكَ وِزْرَكَ", "الَّذِيْٓ اَنْقَضَ ظَهْرَكَ", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "فَاِنَّ مَعَ الْعُسْرِ يُسْرًا", "اِنَّ مَعَ الْعُسْرِ يُسْرًا", "فَاِذَا فَرَغْتَ فَانْصَبْ", "وَاِلٰى رَبِّكَ فَارْغَبْ"], "tr": "Alam nashrah laka sadrak. Wa wada‘naa ‘anka wizrak. Alladhee anqada zahrak. Wa rafa‘naa laka dhikrak. Fa inna ma‘al ‘usri yusraa. Inna ma‘al ‘usri yusraa. Fa idhaa faraghta fansab. Wa ilaa Rabbika farghab.", "en": "In the Name of Allaah, the All-Merciful, the All-Compassionate.\nHave We not expanded your breast for you?\nAnd We have taken off from you your burden,\nWhich had weighed down your back,\nAnd We have exalted for you your remembrance.\nSo verily, with every hardship there is ease.\nAgain, surely with every hardship there is ease.\nTherefore, when you are free, still labour hard,\nAnd to your Lord turn your attention."}, {"t": "Sura tul-Ikhlaas", "n": 1000, "k": "quran", "bism": true, "ayat": ["قُلْ هُوَ اللّٰهُ اَحَدٌ", "اَللّٰهُ الصَّمَدُ", "لَمْ يَلِدْ ۙ وَلَمْ يُوْلَدْ", "وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ"], "tr": "Qul huwallaahu ahad. Allaahus-samad. Lam yalid wa lam yoolad. Wa lam yakul-lahoo kufuwan ahad.", "en": "In the Name of Allaah, the All-Merciful, the All-Compassionate.\nSay: He is Allaah, the One and Only.\nAllaah, the Eternal, Absolute.\nHe begets not nor is He begotten,\nNor is there anyone equal to Him."}, {"t": "Sura tul-Faatihah", "n": 7, "k": "quran", "bism": true, "ayat": ["اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "الرَّحْمٰنِ الرَّحِيْمِ", "مٰلِكِ يَوْمِ الدِّيْنِ", "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ", "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ", "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ"], "tr": "Bismillaahir Rahmaanir Raheem. Alhamdu lillaahi Rabbil ‘aalameen. Ar-Rahmaanir Raheem. Maaliki yawmid-deen. Iyyaaka na‘budu wa iyyaaka nasta‘een. Ihdinas-siraatal mustaqeem. Siraatal-ladheena an‘amta ‘alayhim, ghayril maghdoobi ‘alayhim wa lad-daalleen.", "en": "In the Name of Allaah, the All-Merciful, the All-Compassionate.\nAll Praise be to Allaah, Lord of the Worlds.\nThe All-Merciful, the All-Compassionate.\nMaster of the Day of Judgment.\nYou alone we worship, and You alone we ask for help.\nGuide us in the Straight Path.\nThe Path of those on whom You have bestowed Your Grace,\nThose whose portion is not wrath and who go not astray."}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"t": "Aaya tul Kareemah", "n": 500, "k": "dhikr", "ar": "لَآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ ۖ اِنِّيْ كُنْتُ مِنَ الظّٰلِمِيْنَ", "tr": "Laa ilaaha illaa anta subhaanaka innee kuntu minaz-zaalimeen", "en": "There is no god except You. Glory be to You! Surely I was from the wrongdoers."}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "لَآ اِلٰهَ اِلَّا اللّٰهُ", "t": "Laa ilaaha illallaahu", "en": "There is no god except Allaah (Exalted is He)", "n": 100, "k": "dhikr"}, {"ar": "يَا اَللّٰهُ", "t": "Yaa Allaahu", "en": "O Allaah! (the One Whose Existence is necessary)", "n": 100, "k": "name"}, {"ar": "يَا عَزِيْزُ", "t": "Yaa ‘Azeezu", "en": "O Mighty One!", "n": 100, "k": "name"}, {"ar": "يَا وَدُوْدُ", "t": "Yaa Wadoodu", "en": "O Loving One!", "n": 100, "k": "name"}, {"ar": "يَا كَرِيْمُ", "t": "Yaa Kareemu", "en": "O Generous One!", "n": 100, "k": "name"}, {"ar": "يَا وَهَّابُ", "t": "Yaa Wahhaabu", "en": "O Bestower!", "n": 100, "k": "name"}, {"ar": "يَا حَيُّ يَا قَيُّوْمُ", "t": "Yaa Hayyu Yaa Qayyoom", "en": "O Ever-Living One! O Self-Sustaining One!", "n": 100, "k": "name"}, {"ar": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيْرُ", "t": "Hasbunallaahu wa ni‘mal wakeel, ni‘mal mawlaa wa ni‘man-naseer", "en": "Allaah is sufficient for us, and He is the Best Guardian. The Excellent Protector and the Excellent Helper!", "n": 100, "k": "dhikr"}, {"ar": "يَا قَاضِيَ الْحَاجَاتِ", "t": "Yaa Qaadiyal Haajaat", "en": "O Fulfiller of Needs!", "n": 100, "k": "name"}, {"ar": "يَا دَافِعَ الْبَلِيَّاتِ", "t": "Yaa Daafi‘al Baliyyaat", "en": "O Averter of calamities!", "n": 100, "k": "name"}, {"ar": "يَا حَلَّ الْمُشْكِلَاتِ", "t": "Yaa Hallal Mushkilaat", "en": "O Changer of Difficulties to easiness!", "n": 100, "k": "name"}, {"ar": "يَا كَافِيَ الْمُهِمَّاتِ", "t": "Yaa Kaafiyal Muhimmaat", "en": "O Sufficient One for difficulties!", "n": 100, "k": "name"}, {"ar": "يَا شَافِيَ الْاَمْرَاضِ", "t": "Yaa Shaafiyal Amraad", "en": "O Curer of illnesses!", "n": 100, "k": "name"}, {"ar": "يَا مُنَزِّلَ الْبَرَكَاتِ", "t": "Yaa Munazzilal Barakaat", "en": "O Causer of Blessings to descend!", "n": 100, "k": "name"}, {"ar": "يَا مُسَبِّبَ الْاَسْبَابِ", "t": "Yaa Musabbibal Asbaab", "en": "O Originator of Causes!", "n": 100, "k": "name"}, {"ar": "يَا رَافِعَ الدَّرَجَاتِ", "t": "Yaa Raafi‘ad Darajaat", "en": "O Elevator of Spiritual Stations!", "n": 100, "k": "name"}, {"ar": "يَا مُجِيْبَ الدَّعَوَاتِ", "t": "Yaa Mujeebad Da‘waat", "en": "O Responder of Supplications!", "n": 100, "k": "name"}, {"ar": "يَا اَمَانَ الْخَآئِفِيْنَ", "t": "Yaa Amaanal Khaa-ifeen", "en": "O Hope of the fearful ones!", "n": 100, "k": "name"}, {"ar": "يَا خَيْرَ النّٰصِرِيْنَ", "t": "Yaa Khayran-Naasireen", "en": "O Best of the Helpers!", "n": 100, "k": "name"}, {"ar": "يَا دَلِيْلَ الْمُتَحَيِّرِيْنَ", "t": "Yaa Daleelal Mutahayyireen", "en": "O Guide of those who are Astonished in Your love!", "n": 100, "k": "name"}, {"ar": "يَا غِيَاثَ الْمُسْتَغِيْثِيْنَ اَغِثْنَا", "t": "Yaa Ghiyaathal Mustagheetheena Aghithnaa", "en": "O Listener of Supplications, listen to our supplication!", "n": 100, "k": "name"}, {"ar": "يَا مُفَرِّحَ الْمَحْزُوْنِيْنَ", "t": "Yaa Mufarrihal Mahzooneen", "en": "O Bestower of Happiness on the sorrowful!", "n": 100, "k": "name"}, {"ar": "رَبِّ اِنِّيْ مَغْلُوْبٌ فَانْتَصِرْ", "t": "Rabbi innee maghloobun fantasir", "en": "My Lord! Verily I have been overpowered, so Help me!", "n": 100, "k": "dua"}, {"ar": "يَا اَللّٰهُ يَا رَحْمٰنُ يَا رَحِيْمُ يَا اَرْحَمَ الرّٰحِمِيْنَ", "t": "Yaa Allaahu, Yaa Rahmaanu, Yaa Raheemu, Yaa Arhamar-Raahimeen", "en": "O Allaah! O All-Merciful! O All-Compassionate! O Most Merciful of the Merciful!", "n": 100, "k": "name"}, {"ar": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَآ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ ۝ وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ", "t": "SubhaanAllaahi wal-Hamdu lillaahi wa laa ilaaha illAllaahu wAllaahu Akbar, wa laa hawla wa laa quwwata illaa billaahil ‘Aliyyil ‘Azeem", "en": "Glory be to Allaah and all Praise is due to Allaah, there is no god but Allaah, Allaah is the Greatest. There is no power nor any strength except with Allaah, the All-High, the Supreme!", "n": 100, "k": "dhikr", "title": "Kalima At-Tamjeed"}, {"ar": "اَللّٰهُمَّ اسْتُرْنِيْ بِسَتْرِكَ الْجَمِيْلِ", "t": "Allaahummas-turnee bisatrikal jameel", "en": "O Allaah! Cover me with Your Beautiful Veil!", "n": 100, "k": "dua"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}], "fajr": [{"t": "Sura tul-Faatihah", "n": 7, "k": "quran", "bism": true, "ayat": ["اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "الرَّحْمٰنِ الرَّحِيْمِ", "مٰلِكِ يَوْمِ الدِّيْنِ", "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ", "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ", "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ"], "tr": "Bismillaahir Rahmaanir Raheem. Alhamdu lillaahi Rabbil ‘aalameen. Ar-Rahmaanir Raheem. Maaliki yawmid-deen. Iyyaaka na‘budu wa iyyaaka nasta‘een. Ihdinas-siraatal mustaqeem. Siraatal-ladheena an‘amta ‘alayhim, ghayril maghdoobi ‘alayhim wa lad-daalleen.", "en": "In the Name of Allaah, the All-Merciful, the All-Compassionate.\nAll Praise be to Allaah, Lord of the Worlds.\nThe All-Merciful, the All-Compassionate.\nMaster of the Day of Judgment.\nYou alone we worship, and You alone we ask for help.\nGuide us in the Straight Path.\nThe Path of those on whom You have bestowed Your Grace,\nThose whose portion is not wrath and who go not astray."}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ سُبْحَانَ اللّٰهِ الْعَظِيْمِ ۝ اَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ فَاغْفِرْ لِيْ", "t": "SubhaanAllaahi wa bihamdihee SubhaanAllaahil ‘Azeem, Astaghfirullaaha Rabbee min kulli dhanbin faghfirlee", "en": "Glorified is Allaah with all Praise to Him. Glorified is Allaah, the Magnificently Great. I beseech Allaah for forgiveness, my Lord, from every sin, so forgive me!", "n": 500, "k": "dhikr"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيْرُ", "t": "Hasbunallaahu wa ni‘mal wakeel, ni‘mal mawlaa wa ni‘man-naseer", "en": "Allaah is sufficient for us, and He is the Best Guardian. The Excellent Protector and the Excellent Helper!", "n": 500, "k": "dhikr"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "يَا خَفِيَّ اللُّطْفِ اَدْرِكْنِيْ بِلُطْفِكَ الْخَفِيِّ", "t": "Yaa Khafiyyal-lutfi adriknee bilutfikal Khafiyy", "en": "O Most Subtle Bestower of Hidden Favours, Assist me by Your Hidden Favours!", "n": 500, "k": "dua"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ", "t": "Laa hawla wa laa quwwata illaa billaahil ‘Aliyyil ‘Azeem", "en": "There is no power nor any strength except with Allaah, the All-High, the Supreme!", "n": 500, "k": "dhikr"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "يَا اَللّٰهُ يَا رَحْمٰنُ يَا رَحِيْمُ يَا اَرْحَمَ الرّٰحِمِيْنَ اِرْحَمْنَا", "t": "Yaa Allaahu, Yaa Rahmaanu, Yaa Raheemu, Yaa Arhamar-Raahimeen Irhamnaa", "en": "O Allaah! O All-Merciful! O All-Compassionate! O Most Merciful of the merciful! Have mercy upon us!", "n": 500, "k": "name"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}, {"ar": "يَا حَيُّ يَا قَيُّوْمُ", "t": "Yaa Hayyu Yaa Qayyoom", "en": "O Ever-Living One! O Self-Sustaining One!", "n": 300, "k": "name"}, {"ar": "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهٖ مُحَمَّدٍ وَّاٰلِهٖ وَاَصْحَابِهٖ وَسَلَّمْ", "tr": "Sallallaahu ‘alaa Habeebihee Muhammadiw wa Aalihee wa As-haabihee wa Sallam", "en": "May Allaah (Almighty and Glorious is He) send blessings upon His Beloved, Muhammad (Allaah bless him and give him peace), and upon his Family and upon his Companions and Peace.", "t": "Durood Shareef", "sub": "Salawaat ul Khidri", "n": 100, "k": "durood"}]};
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY="jmna-khatam-v2";
+let S={tab:"maghrib",c:{maghrib:{},fajr:{}},size:1,tr:true,en:true,dark:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+S.c=S.c||{maghrib:{},fajr:{}};S.c.maghrib=S.c.maghrib||{};S.c.fajr=S.c.fajr||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const fmt=n=>n.toLocaleString("en-GB");
+const KIND={quran:"Qur'an",durood:"Durood",name:"Names of Allaah",dhikr:"Dhikr",dua:"Du'a"};
+const list=()=>K[S.tab]||[];
+const cnt=i=>S.c[S.tab][i]||0;
+const cur=()=>{const l=list();for(let i=0;i<l.length;i++)if(cnt(i)<l[i].n)return i;return -1};
+
+function apply(){
+ const dark=S.dark===null?matchMedia("(prefers-color-scheme: dark)").matches:S.dark;
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ document.querySelector('meta[name="theme-color"]').content=dark?"#11130F":"#F2EFE8";
+ document.documentElement.style.setProperty("--arsize",S.size);
+ document.body.classList.toggle("hide-tr",!S.tr);document.body.classList.toggle("hide-en",!S.en);
+ $("#sz").value=S.size;$("#swTr").setAttribute("aria-checked",S.tr);$("#swEn").setAttribute("aria-checked",S.en);$("#swDk").setAttribute("aria-checked",dark);
 }
-</style>
-<style id="naqshbandi-editorial">
-.naq-editorial{max-width:980px;margin:0 auto;padding:30px 20px 70px;color:#183b33}
-.naq-editorial .naq-intro{font-size:clamp(16px,1.8vw,19px);line-height:1.85;max-width:820px}
-.naq-editorial h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(29px,4vw,40px);line-height:1.15;color:#064b41;margin:38px 0 18px}
-.naq-editorial p{line-height:1.85;margin:0 0 19px}
-.naq-editorial .naq-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#b86345}
-.naq-meaning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
-.naq-meaning article{background:#f2f3e9;border:1px solid #dce5d9;border-radius:16px;padding:23px}
-.naq-meaning strong{display:block;color:#064b41;font-size:22px}
-.naq-meaning .arabic{font-size:31px;direction:rtl;margin-inline-start:8px}
-.naq-note{background:#e7eee2;border-left:4px solid #064b41;padding:22px 24px;border-radius:0 14px 14px 0;margin-top:28px}
-@media(max-width:520px){.naq-editorial{padding:24px 18px 54px}.naq-meaning{grid-template-columns:1fr;gap:10px}.naq-meaning article{padding:17px}}
-</style>
-</head><body><header><div class="wrap head"><a class="brand" href="/" style="display:flex;align-items:center;gap:10px"><img src="https://static.wixstatic.com/media/422d9c_36547b3f16914ffa978b08192faa5257~mv2.png" alt="Jamia Masjid Naqshbandia Aslamia logo" style="height:46px;width:auto;flex:none"><span><small style="margin:0 0 4px">JAMIA MASJID</small>NAQSHBANDIA ASLAMIA<small>BRADFORD</small></span></a><div class="navshell"><button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="siteMenu" onclick="toggleSiteMenu()">Menu <span aria-hidden="true">▾</span></button><nav class="site-menu" id="siteMenu" aria-label="Main navigation"></nav></div><a href="/donate.html" class="pill">Donate</a></div></header><main id="app"></main><footer class="footer" role="contentinfo"><div class="wrap footer-grid"><div class="footer-about"><img src="https://static.wixstatic.com/media/422d9c_d979ab14c7fa431fa830b5aa69672d09~mv2.jpg" alt="Jamia Masjid Naqshbandia Aslamia logo" style="width:150px;height:auto;border-radius:14px;background:#fff;padding:8px;margin-bottom:14px;display:block"><div class="footer-brand">JAMIA MASJID NAQSHBANDIA ASLAMIA</div><p class="footer-tagline">Bradford</p><p>A place for Salah, remembrance, learning and community.</p><address>63 Tile Street<br>Bradford, BD8 8NX</address><a class="footer-directions" href="https://www.google.com/maps/search/?api=1&amp;query=63+Tile+Street+Bradford+BD8+8NX" target="_blank" rel="noopener">Get directions ↗</a></div><div class="footer-links"><h3>Explore</h3><a href="/">Home</a><a href="/about.html">About us</a><a href="/prayer-times.html">Prayer times</a><a href="/events.html">Events &amp; Zikr</a><a href="/adhkar.html">Adhkar</a><a href="/courses.html">Courses</a></div><div class="footer-links"><h3>Our masjid</h3><a href="/services.html">Services</a><a href="/jumuah.html">Jumu’ah</a><a href="/funerals.html">Funerals &amp; Janazah</a><a href="/nikah.html">Nikah</a><a href="/khathams.html">Khathams</a><a href="/sports.html">Sports</a><a href="/madrassah.html">Madrassah</a><a href="/community.html">Community</a><a href="/gallery.html">Gallery</a><a href="/archive.html">Archive</a></div><div class="footer-links"><h3>Information</h3><a href="/contact.html">Contact us</a><a href="/safeguarding.html">Safeguarding</a><a href="/donate.html">Donate</a><a href="/more.html">More</a><div class="footer-note">Keep up with programmes, events and the life of the masjid.</div></div></div><div class="wrap footer-bottom"><span>© <span id="footerYear"></span> Jamia Masjid Naqshbandia Aslamia. All rights reserved. Run by the Naqshbandia Active Development Association (NADA), registered charity no. 1123364.</span><span>Bradford · United Kingdom</span><a href="https://saff.kimya.co.uk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;opacity:.9"><svg viewBox="0 0 120 80" width="30" height="20" aria-hidden="true" style="flex:none"><rect width="120" height="80" rx="16" fill="#0B1F1A"/><g fill="#F6F1E7" opacity=".5"><rect x="12" y="14" width="14" height="52" rx="7"/><rect x="32" y="14" width="14" height="52" rx="7"/><rect x="74" y="14" width="14" height="52" rx="7"/><rect x="94" y="14" width="14" height="52" rx="7"/></g><rect x="53" y="14" width="14" height="52" rx="7" fill="#C9A24B"/></svg><span>Powered by <b>saff</b> by Kimya</span></a></div></footer><nav class="mobile"><a href="/">Home</a><a href="/prayer-times.html">Prayer</a><a href="/events.html">Events</a><a href="/services.html">Services</a><a href="/more.html">More</a></nav><script src="/app.js"></script><script src="/js/config.js"></script><script src="/js/boot.js?v=1"></script></body></html>
+function arabicOf(x){
+ if(x.ayat)return `${x.bism?`<span class="bism">${K.bism}</span>`:""}${x.ayat.map((a,i)=>`<span class="ln">${a} <span class="ay">${AD(i+1)}</span></span>`).join("")}`;
+ return x.ar.split(" ۝ ").map(l=>`<span class="ln">${l}</span>`).join("");
+}
+function card(x,i,total){
+ const c=cnt(i),done=c>=x.n,title=x.title||x.t,sub=x.k==="durood"?x.sub:(x.title?x.t:(x.k==="name"||x.k==="dhikr"||x.k==="dua")?KIND[x.k]:"");
+ return `<article class="card k-${x.k}${done?" done":""}" id="c${i}" data-i="${i}">
+  <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <div class="hd"><span class="num">${i+1}</span><h3>${esc(title)}${sub&&sub!==title?`<small>${esc(sub)}</small>`:""}</h3><span class="chip">${fmt(x.n)} times</span></div>
+  <div class="ar${x.ayat||x.ar.length>40?"":" big"}" lang="ar">${arabicOf(x)}</div>
+  ${x.tr?`<p class="tr">${esc(x.tr)}</p>`:""}<p class="en">${esc(x.en)}</p>
+  <div class="ctr"><button class="sm" data-a="-1" aria-label="Take one off">−1</button><button class="pill" data-a="1"><i style="width:${Math.min(100,c/x.n*100)}%"></i><span>${done?"Complete":fmt(c)+" of "+fmt(x.n)}</span></button>${x.n>=100?`<button class="sm" data-a="10">+10</button>`:""}<button class="sm" data-a="all">Done</button></div>
+ </article>`;
+}
+function render(){
+ $$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
+ const v=$("#view");
+ if(S.tab==="chain"){
+  v.innerHTML=`<div class="chain">
+   <div class="intro"><img src="/assets/khatam/shajrah-title.webp" alt="Shajrah Tayyibah Khwajagan Naqshbandiyya" style="filter:none"><h2>The Golden Chain</h2><p>The Masters of Wisdom of the Most Distinguished Naqshbandi Sufi Order</p></div>
+   <div class="pic"><img class="head" src="/assets/khatam/bismillah.webp" alt="Bismillaahir Rahmaanir Raheem"><img class="head" src="/assets/khatam/ala-inna.webp" alt="Alaa inna awliyaa'Allaahi laa khawfun 'alayhim wa laa hum yahzanoon, alladheena aamanoo wa kaanoo yattaqoon" style="width:min(92%,520px)"><p class="tr" style="margin-top:10px">Behold! Verily the friends of Allaah: no fear shall be upon them, nor shall they grieve. Those who believe and are mindful of Allaah. (Yunus 10:62 to 63)</p></div>
+   <div class="pic"><p class="cap">Shajrah Sharif · Urdu</p><img data-z src="/assets/khatam/shajrah-urdu-1.webp" alt="The Golden Chain in Urdu verse, part one" loading="lazy" width="1352" height="1437"></div>
+   <div class="pic"><p class="cap">Shajrah Sharif · Urdu, continued</p><img data-z src="/assets/khatam/shajrah-urdu-2.webp" alt="The Golden Chain in Urdu verse, part two" loading="lazy" width="1381" height="2225"></div>
+   <div class="pic"><p class="cap">Shajrah Sharif · Punjabi</p><img class="head" src="/assets/khatam/punjabi-head.webp" alt="" style="width:min(80%,420px)"><img data-z src="/assets/khatam/shajrah-punjabi.webp" alt="The Golden Chain in Punjabi verse" loading="lazy" width="1236" height="1555"></div>
+   <p class="tr" style="margin-bottom:0">Tap a page to read it larger.</p></div>`;
+  $("#dock").classList.add("off");$("#bar").style.width="0";bindZoom();return;
+ }
+ const l=list();
+ v.innerHTML=`<div class="intro"><img src="/assets/khatam/ala-bidhikr.webp" alt="Alaa bidhikrillaahi tatma'innul quloob" width="822" height="319"><h2>Dhikr Majaalis</h2><p>Remembrance in Congregation</p><span class="when">To be recited after Salaat ul-${S.tab==="maghrib"?"Maghrib":"Fajar"} · ${S.tab==="maghrib"?"after the obligatory sunset prayer":"after the obligatory dawn prayer"}</span><p class="stat">${l.length} recitations · ${fmt(l.reduce((t,x)=>t+x.n,0))} in all</p></div>`+l.map((x,i)=>card(x,i,l.length)).join("");
+ v.querySelectorAll(".card").forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const i=+el.dataset.i,a=b.dataset.a;bump(i,a==="all"?Infinity:+a,true)}));
+ refresh(false);
+}
+function paintCard(i){
+ const x=list()[i],el=$("#c"+i);if(!el)return;const c=cnt(i),done=c>=x.n;
+ el.classList.toggle("done",done);el.querySelector(".pill i").style.width=Math.min(100,c/x.n*100)+"%";el.querySelector(".pill span").textContent=done?"Complete":fmt(c)+" of "+fmt(x.n);
+}
+function refresh(scroll){
+ const l=list(),k=cur();
+ $$(".card").forEach(el=>el.classList.toggle("cur",+el.dataset.i===k));
+ const tot=l.reduce((t,x)=>t+x.n,0),got=l.reduce((t,x,i)=>t+Math.min(x.n,cnt(i)),0);
+ $("#bar").style.width=(tot?got/tot*100:0)+"%";
+ ["maghrib","fajr"].forEach(t=>{const L=K[t],d=L.filter((x,i)=>(S.c[t][i]||0)>=x.n).length;$(t==="maghrib"?"#pm":"#pf").textContent=d?d+" of "+L.length+" done":L.length+" recitations"});
+ const dock=$("#dock");
+ if(k<0){$("#dn").textContent="Sitting complete";$("#dc").textContent="May Allaah accept it from you";$("#dm").style.width="100%";$("#tap").innerHTML="<span><b>✓</b></span>";$("#tap").disabled=true}
+ else{const x=l[k];$("#dn").textContent=(k+1)+". "+(x.title||x.t);$("#dc").textContent=fmt(cnt(k))+" of "+fmt(x.n);$("#dm").style.width=cnt(k)/x.n*100+"%";$("#tap").innerHTML="<span><b>+1</b>Tap</span>";$("#tap").disabled=false}
+ dock.classList.remove("off");
+ if(scroll&&k>=0){const el=$("#c"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function bump(i,d,fromCard){
+ const x=list()[i],before=cnt(i);let c=d===Infinity?x.n:Math.max(0,Math.min(x.n,before+d));
+ S.c[S.tab][i]=c;save();paintCard(i);
+ const finished=before<x.n&&c>=x.n;
+ if(finished){try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}toast((x.title||x.t)+" complete")}
+ else if(d>0){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+ refresh(finished);
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1500)}
+function bindZoom(){$$("[data-z]").forEach(im=>im.onclick=()=>{const z=$("#zoom");z.querySelector("img").src=im.src;z.classList.add("on");document.body.style.overflow="hidden"})}
+$("#zx").onclick=()=>{$("#zoom").classList.remove("on");document.body.style.overflow=""};
+$("#tap").onclick=()=>{const k=cur();if(k>=0)bump(k,1)};
+$$(".seg button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();render();const t=$(".tabs");window.scrollTo({top:t.offsetTop-62,behavior:"smooth"})});
+const openSheet=on=>{$("#sheet").classList.toggle("on",on);$("#scrim").classList.toggle("on",on)};
+$("#setBtn").onclick=()=>openSheet(true);$("#scrim").onclick=()=>openSheet(false);
+$("#sz").oninput=e=>{S.size=+e.target.value;save();apply()};
+$("#swTr").onclick=()=>{S.tr=!S.tr;save();apply()};$("#swEn").onclick=()=>{S.en=!S.en;save();apply()};
+const dk=()=>{S.dark=document.documentElement.dataset.theme!=="dark";save();apply()};$("#swDk").onclick=dk;$("#themeBtn").onclick=dk;
+$("#reset").onclick=()=>{if(S.tab==="chain")return openSheet(false);S.c[S.tab]={};save();openSheet(false);render();toast("Counts cleared for this sitting")};
+addEventListener("scroll",()=>$("#top").classList.toggle("sc",scrollY>140),{passive:true});
+if(!localStorage.getItem(KEY)){const h=new Date().getHours();S.tab=h>=3&&h<12?"fajr":"maghrib"}
+apply();render();
+})();
+</script>
+</body>
+</html>
