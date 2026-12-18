@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://naqshbandiaaslamiabradford.org.uk/sitemap.xml
