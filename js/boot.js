@@ -3,7 +3,7 @@
    - Jama'ah time changes and the notice banner come from site/settings
    - Builder sections and new pages come from site/pages (drafts from admin/kbdrafts in preview)
    - Donations and enquiries from the forms are saved through JMNA_DB
-   - /staff.html opens the staff dashboard */
+   - /staff opens the staff dashboard */
 (function () {
   "use strict";
   const CFG = window.JMNA_CONFIG || {}, LIVE = !!(CFG.firebase && CFG.firebase.apiKey), FB = "10.12.2";
@@ -21,7 +21,7 @@
   /* ---------- built in pages known to the builder ---------- */
   const SKIP = ["admin", "khatam-reader"];
   const BUILTIN = () => Object.keys(typeof pages === "object" ? pages : {}).filter(k => !SKIP.includes(k));
-  const pathOf = k => k === "home" ? "/" : "/" + k + ".html";
+  const pathOf = k => k === "home" ? "/" : "/" + k;
   const titleOf = k => k === "home" ? "Home" : (pages[k] || [k])[0];
   const defSeo = k => { const p = pages[k] || []; return { t: (k === "donate" ? "Donate to the Masjid, Extension, Langar, Zakat & Sadaqah" : p[0]) + " | " + SITE_NAME + " Bradford", d: [p[1], p[2]].filter(Boolean).join(" ") } };
   const custom = () => Object.values((PREVIEW && KBS.drafts ? Object.assign({}, KBS.pages, KBS.drafts) : KBS.pages) || {}).filter(p => p && !p.builtin && p.slug && (p.live !== false || PREVIEW));
@@ -75,7 +75,7 @@
   /* ---------- builder rendering ---------- */
   const KB_WIDGETS = {
     prayer: { label: "Today's prayer times", def: () => ({}), fields: [], render: () => typeof homePrayerCard === "function" ? `<div class="home-salah-section" style="padding:0"><div class="salah-container">${homePrayerCard()}</div></div>` : "" },
-    donate: { label: "Donate buttons", def: () => ({}), fields: [], render: () => `<div class="kb-btns">${(typeof mosqueFunds === "object" ? mosqueFunds : []).map(f => `<a class="pill" href="/donate.html?fund=${esc(f.slug)}">${esc(f.title)}</a>`).join("")}</div>` },
+    donate: { label: "Donate buttons", def: () => ({}), fields: [], render: () => `<div class="kb-btns">${(typeof mosqueFunds === "object" ? mosqueFunds : []).map(f => `<a class="pill" href="/donate?fund=${esc(f.slug)}">${esc(f.title)}</a>`).join("")}</div>` },
     zikr: { label: "Today's Zikr reminder", def: () => ({}), fields: [], render: () => typeof zikrAlert === "function" ? zikrAlert() || "" : "" }
   };
   function kbImg(ref) { const m = String(ref || "").match(/^m:([\w-]+)$/); return m && window.JMNA_DB ? JMNA_DB.media(m[1]) : "" }
@@ -140,7 +140,7 @@
         previewUrl: p => (p.builtin ? pathOf(p.id) : "/" + p.slug) + "?kbpreview=1",
         canvasCss: ".kb-sec-btn{background:#fff!important;border:1.5px solid #064b41!important;color:#064b41!important}",
         lockedPreview: pid => shots[pid] || (shots[pid] = snapshot(pid)),
-        onClose: () => { location.href = "/staff.html" }
+        onClose: () => { location.href = "/staff" }
       }
     });
   };
