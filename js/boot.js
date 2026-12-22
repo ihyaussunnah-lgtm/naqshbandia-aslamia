@@ -181,3 +181,37 @@
   }
   start();
 })();
+
+/* WhatsApp community: floating button on every page */
+(function(){
+  if (window.__jmnaWA || /\/staff/.test(location.pathname)) return; window.__jmnaWA = 1;
+  var LINK = "https://chat.whatsapp.com/FsWQyOXMhME5qNL9TYmPcD";
+  var ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5c7.2 0 12.5 4.9 12.5 11.2S23.2 25.9 16 25.9c-1.4 0-2.7-.2-4-.5L6 28.2l1.6-5.3C5 20.8 3.5 18 3.5 14.7 3.5 8.4 8.8 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 19.6v-3.8c0-3 2.4-5.2 5.5-6.6 3.1 1.4 5.5 3.6 5.5 6.6v3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 6.6v2.2M9 19.6h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var css = '.wa-fab{position:fixed;right:18px;bottom:22px;z-index:60;font-family:"DM Sans",sans-serif}' +
+  '.wa-btn{display:flex;align-items:center;gap:10px;border:0;background:#064b41;color:#fff;border-radius:999px;padding:10px 18px 10px 10px;box-shadow:0 14px 34px -10px rgba(6,75,65,.6),0 0 0 4px rgba(255,220,104,.35);font:700 14px "DM Sans",sans-serif;cursor:pointer;transition:transform .18s}' +
+  '.wa-btn:hover{transform:translateY(-2px)}.wa-btn .wa-ic{width:38px;height:38px;border-radius:50%;background:#ffdc68;color:#064b41;display:grid;place-items:center;flex:none}.wa-btn .wa-ic svg{width:23px;height:23px}' +
+  '.wa-btn small{display:block;font-weight:500;font-size:11px;color:#bfe0d3;line-height:1.1}.wa-btn span.t{text-align:left;line-height:1.2}' +
+  '.wa-dot{position:absolute;top:6px;left:40px;width:10px;height:10px;border-radius:50%;background:#b86345;box-shadow:0 0 0 2px #064b41;animation:waP 2s infinite}@keyframes waP{50%{transform:scale(1.35)}}' +
+  '.wa-pop{position:absolute;right:0;bottom:calc(100% + 12px);width:300px;background:#faf8f2;border-radius:24px;box-shadow:0 26px 60px -18px rgba(0,40,33,.55);overflow:hidden;transform-origin:bottom right;transform:scale(.92);opacity:0;pointer-events:none;transition:.2s}' +
+  '.wa-fab.open .wa-pop{transform:none;opacity:1;pointer-events:auto}' +
+  '.wa-top{background:linear-gradient(150deg,#064b41,#0c6b5c);color:#fff;padding:18px 20px 16px;position:relative}.wa-top .k{font-size:10px;letter-spacing:2.5px;font-weight:700;color:#ffdc68;text-transform:uppercase}.wa-top b{display:block;font:500 22px "Playfair Display",serif;margin-top:4px}.wa-top p{margin:6px 0 0;font-size:12.5px;color:#d3e8df;line-height:1.5}' +
+  '.wa-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer}' +
+  '.wa-body{padding:16px 20px 20px;text-align:center}.wa-qr{width:150px;height:150px;margin:0 auto 8px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e8e3d3}.wa-qr img{width:100%;height:100%;display:block}' +
+  '.wa-body .s{font-size:11.5px;color:#6c7f76;margin:0 0 12px}.wa-go{display:block;background:#ffdc68;color:#064b41;border-radius:999px;padding:12px;font-weight:700;font-size:14px}' +
+  '@media(max-width:800px){.wa-fab{right:12px;bottom:84px}.wa-btn{padding:8px}.wa-btn span.t{display:none}.wa-btn .wa-ic{width:42px;height:42px}.wa-dot{left:38px;top:4px}.wa-qr{display:none}.wa-body .s{display:none}.wa-pop{width:min(300px,calc(100vw - 24px))}}';
+  function mount(){
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    var seen = false; try { seen = localStorage.getItem("jmna_wa_seen") === "1" } catch(e){}
+    var d = document.createElement("div"); d.className = "wa-fab";
+    d.innerHTML = '<div class="wa-pop" role="dialog" aria-label="Join our WhatsApp community"><div class="wa-top"><button class="wa-x" aria-label="Close">×</button><span class="k">Stay connected</span><b>Masjid WhatsApp</b><p>Announcements, prayer times and community news, straight to your phone.</p></div><div class="wa-body"><div class="wa-qr"><img src="/assets/whatsapp-qr.svg" alt="QR code to join the masjid WhatsApp community"></div><p class="s">Scan with your phone camera</p><a class="wa-go" href="' + LINK + '" target="_blank" rel="noopener">Join the community</a></div></div>' +
+      '<button class="wa-btn" aria-expanded="false"><span class="wa-ic">' + ICON + '</span><span class="t">Join our WhatsApp<small>Masjid updates</small></span></button>' + (seen ? "" : '<span class="wa-dot"></span>');
+    document.body.appendChild(d);
+    var btn = d.querySelector(".wa-btn");
+    function set(o){ d.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); if (o) { var dot = d.querySelector(".wa-dot"); if (dot) dot.remove(); try { localStorage.setItem("jmna_wa_seen","1") } catch(e){} } }
+    btn.onclick = function(){ set(!d.classList.contains("open")) };
+    d.querySelector(".wa-x").onclick = function(){ set(false) };
+    document.addEventListener("click", function(e){ if (!d.contains(e.target)) set(false) });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false) });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+})();
