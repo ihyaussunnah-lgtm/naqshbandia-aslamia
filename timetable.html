@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly prayer timetable | Jamia Masjid Naqshbandia Aslamia Bradford</title>
+<meta name="description" content="Download this month's prayer timetable for Jamia Masjid Naqshbandia Aslamia, Bradford, with beginning and Jama'ah times.">
+<link rel="canonical" href="https://naqshbandiaaslamiabradford.org.uk/timetable">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#064b41;--deep:#043a33;--cream:#faf8f2;--yellow:#ffdc68;--gold:#c9a24b;--rust:#b86345;--ink:#183b33}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6dc;font-family:'DM Sans',sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;box-shadow:0 8px 24px -14px rgba(0,0,0,.5)}
+.bar .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.bar .back{font-size:13px;font-weight:700;color:var(--yellow);margin-right:auto}
+.nav{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.nav button{border:0;background:transparent;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.14)}
+.nav span{min-width:128px;text-align:center;font-weight:700;font-size:14px}
+.act{border:0;border-radius:999px;padding:11px 18px;font:800 13.5px 'DM Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.act.dl{background:var(--yellow);color:var(--green)}
+.act.pr{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.act svg{width:16px;height:16px}
+.stage{padding:24px 12px 60px;display:flex;justify-content:center}
+.scaler{transform-origin:top center}
+
+/* ---------- the A4 sheet (794 x 1123 px) ---------- */
+.sheet{width:794px;height:1123px;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.hd{flex:none;background:linear-gradient(150deg,var(--deep),var(--green) 60%,#0b5f52);color:#fff;padding:26px 34px 22px;position:relative;overflow:hidden}
+.hd::before,.hd::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,220,104,.22)}
+.hd::before{width:360px;height:360px;right:-90px;top:-170px;box-shadow:0 0 0 26px rgba(255,220,104,.05),0 0 0 60px rgba(255,220,104,.035)}
+.hd::after{width:140px;height:140px;left:300px;bottom:-95px}
+.hrow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:62px;width:auto;background:#fff;border-radius:14px;padding:5px}
+.brand small{display:block;font-size:9.5px;letter-spacing:2.6px;font-weight:800;color:var(--yellow)}
+.brand b{display:block;font:600 21px 'Playfair Display',serif;line-height:1.15;margin-top:3px}
+.brand em{display:block;font-style:normal;font-size:11px;color:#bfe0d3;margin-top:3px;letter-spacing:.4px}
+.mon{text-align:right}
+.mon .k{font-size:9.5px;letter-spacing:2.6px;font-weight:800;color:var(--yellow)}
+.mon h1{font:600 40px 'Playfair Display',serif;margin:2px 0 0;line-height:1}
+.mon .hj{font-size:12px;color:#d3e8df;margin-top:6px}
+.strip{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1}
+.strip div{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+.strip small{display:block;font-size:8.5px;letter-spacing:1.6px;font-weight:800;color:var(--yellow);text-transform:uppercase}
+.strip b{font-size:13px}
+.tb{padding:12px 26px 0;flex:1;min-height:0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:11px;font-variant-numeric:tabular-nums}
+thead th{font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;color:#6b7d75;font-weight:800;padding:4px 2px;text-align:center}
+thead tr.g th{font:600 12.5px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--green);padding:2px 2px 3px;border-bottom:2px solid var(--gold)}
+thead tr.g th.blank{border-bottom-color:transparent}
+td{padding:0 2px;height:22.4px;text-align:center;border-bottom:1px solid #ebe6d6}
+td.d{font-weight:800;font-size:12px;color:var(--green);width:32px}
+td.w{font-weight:700;color:#6b7d75;text-align:left;width:36px;font-size:10.5px}
+td.h{color:var(--rust);font-weight:700;font-size:10px;width:38px}
+td.j{font-weight:800;color:var(--green)}
+td.b{color:#4c5f57}
+td.sr{color:#8a7a52;font-style:italic}
+tbody tr:nth-child(even) td{background:rgba(6,75,65,.035)}
+tr.fri td{background:#fff4cf!important;border-bottom-color:#efd98f}
+tr.fri td.j.zj{color:var(--rust)}
+tr.today td{background:#dceee2!important}
+tr.today td.d{box-shadow:inset 3px 0 0 var(--green)}
+.sep{border-left:1px solid #e2dcc8}
+.ft{flex:none;padding:10px 26px 14px;display:flex;gap:14px;align-items:stretch}
+.ft .info{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft .info div{background:#fff;border:1px solid #ebe6d6;border-radius:12px;padding:8px 11px;font-size:10.5px;line-height:1.45;color:#4c5f57}
+.ft .info b{display:block;color:var(--green);font-size:11px;margin-bottom:1px}
+.ft .wa{width:178px;background:var(--green);color:#fff;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
+.ft .wa img{width:72px;height:72px;background:#fff;border-radius:8px;padding:4px;flex:none}
+.ft .wa small{display:block;font-size:8.5px;letter-spacing:1.5px;color:var(--yellow);font-weight:800}
+.ft .wa b{font-size:12px;line-height:1.25;display:block;margin-top:2px}
+.legend{display:flex;gap:14px;font-size:9.5px;color:#6b7d75;padding:8px 26px 0;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.base{flex:none;background:var(--deep);color:#bfe0d3;font-size:9.5px;padding:8px 26px;display:flex;justify-content:space-between;letter-spacing:.3px}
+.base b{color:#fff}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ .bar{display:none}.stage{padding:0;display:block}.scaler{transform:none!important;height:auto!important}
+ .sheet{box-shadow:none}
+ tr.today td{background:inherit!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.busy{position:fixed;inset:0;background:rgba(4,58,51,.55);display:none;place-items:center;z-index:20;color:#fff;font-weight:700}
+.busy.on{display:grid}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+ <a class="back" href="/prayer-times">← Prayer times</a>
+ <div class="nav"><button id="prev" aria-label="Previous month">‹</button><span id="mlabel">Month</span><button id="next" aria-label="Next month">›</button></div>
+ <button class="act dl" id="dl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>Download PDF</button>
+ <button class="act pr" id="pr">Print</button>
+</div></div>
+<div class="stage"><div class="scaler" id="scaler"><div class="sheet" id="sheet"></div></div></div>
+<div class="busy" id="busy">Preparing your PDF…</div>
+
+<script>
+(function(){
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const JUMUAH="1:30 PM";
+let DATA=null;
+const q=new URLSearchParams(location.search);
+const now=new Date();
+let Y=now.getFullYear(),M=now.getMonth();
+const pm=(q.get("m")||"").match(/^(\d{4})-(\d{1,2})$/);
+if(pm){Y=+pm[1];M=Math.min(11,Math.max(0,+pm[2]-1))}
+
+const t=v=>v?String(v).replace(".",":"):"–";
+let hijriFmt=null;
+try{hijriFmt=new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+function hijri(d){if(!hijriFmt)return null;const p={};hijriFmt.formatToParts(d).forEach(x=>p[x.type]=x.value);return{day:p.day,month:p.month,year:(p.year||"").replace(/\s*AH$/,"")}}
+
+function build(){
+ const rows=DATA[MONTHS[M].toLowerCase()]||[];
+ const days=new Date(Y,M+1,0).getDate();
+ const h1=hijri(new Date(Y,M,1)),h2=hijri(new Date(Y,M,days));
+ let hj="";
+ if(h1&&h2) hj=h1.month===h2.month?`${h1.month} ${h1.year} AH`:(h1.year===h2.year?`${h1.month} – ${h2.month} ${h2.year} AH`:`${h1.month} ${h1.year} – ${h2.month} ${h2.year} AH`);
+ const todayKey=now.getFullYear()===Y&&now.getMonth()===M?now.getDate():-1;
+ let body="";
+ for(let d=1;d<=days;d++){
+  const r=rows[d-1]||rows[rows.length-1]||{};
+  const dt=new Date(Y,M,d),wd=dt.getDay(),h=hijri(dt);
+  const fri=wd===5;
+  body+=`<tr class="${fri?"fri":""} ${d===todayKey?"today":""}"><td class="d">${d}</td><td class="w">${DAYS[wd]}</td><td class="h">${h?h.day:""}</td>
+  <td class="b sep">${t(r.fajrB)}</td><td class="j">${t(r.fajrJ)}</td>
+  <td class="sr sep">${t(r.sunrise)}</td>
+  <td class="b sep">${t(r.zuhrB)}</td><td class="j zj">${fri?JUMUAH.replace(" PM",""):t(r.zuhrJ)}</td>
+  <td class="b sep">${t(r.asrB)}</td><td class="j">${t(r.asrJ)}</td>
+  <td class="j sep">${t(r.maghribJ||r.sunset)}</td>
+  <td class="b sep">${t(r.ishaB)}</td><td class="j">${t(r.ishaJ)}</td></tr>`;
+ }
+ const r0=rows[0]||{};
+ document.getElementById("sheet").innerHTML=`
+ <div class="hd"><div class="hrow">
+  <div class="brand"><img src="/assets/logo.png" alt=""><div><small>JAMIA MASJID</small><b>Naqshbandia Aslamia</b><em>63 Tile Street, Bradford BD8 8NX</em></div></div>
+  <div class="mon"><div class="k">PRAYER TIMETABLE</div><h1>${MONTHS[M]} ${Y}</h1><div class="hj">${hj}</div></div>
+ </div>
+ <div class="strip">
+  <div><small>Jumu'ah</small><b>${JUMUAH} every Friday</b></div>
+  <div><small>Sunrise on the 1st</small><b>${t(r0.sunrise)} AM</b></div>
+  <div><small>Maghrib</small><b>At sunset</b></div>
+  <div><small>Times shown</small><b>Begins · Jama'ah</b></div>
+ </div></div>
+ <div class="tb"><table>
+  <thead>
+   <tr class="g"><th class="blank" colspan="3"></th><th colspan="2">Fajr</th><th>Sunrise</th><th colspan="2">Zuhr</th><th colspan="2">Asr</th><th>Maghrib</th><th colspan="2">Isha</th></tr>
+   <tr><th>Date</th><th style="text-align:left">Day</th><th>Hijri</th><th>Begins</th><th>Jama'ah</th><th></th><th>Begins</th><th>Jama'ah</th><th>Begins</th><th>Jama'ah</th><th>Jama'ah</th><th>Begins</th><th>Jama'ah</th></tr>
+  </thead><tbody>${body}</tbody></table></div>
+ <div class="legend"><span><i style="background:#fff4cf;border:1px solid #efd98f"></i>Friday: Zuhr Jama'ah shows Jumu'ah</span><span><i style="background:#fff;border:1px solid #ebe6d6"></i>All times are local UK time</span><span style="margin-left:auto">Hijri dates may differ by a day depending on the moon sighting</span></div>
+ <div class="ft">
+  <div class="info">
+   <div><b>Daily Dars</b>After Zuhr, Monday to Thursday and Saturday</div>
+   <div><b>Brothers' Zikr</b>Wednesday and Saturday, 7:00 PM</div>
+   <div><b>Sisters' Zikr</b>Every Sunday, 2:00 PM after Zuhr</div>
+   <div><b>Visit online</b>naqshbandiaaslamiabradford.org.uk</div>
+  </div>
+  <div class="wa"><img src="/assets/whatsapp-qr.png" alt=""><div><small>STAY CONNECTED</small><b>Scan to join our WhatsApp community</b></div></div>
+ </div>
+ <div class="base"><span><b>Jamia Masjid Naqshbandia Aslamia</b> · run by NADA, registered charity no. 1123364</span><span>Please check the masjid notice board for any changes</span></div>`;
+ document.getElementById("mlabel").textContent=MONTHS[M]+" "+Y;
+ document.title=MONTHS[M]+" "+Y+" prayer timetable | Jamia Masjid Naqshbandia Aslamia";
+ const url=new URL(location.href);url.searchParams.set("m",Y+"-"+String(M+1).padStart(2,"0"));url.searchParams.delete("dl");history.replaceState(null,"",url);
+ fit();
+}
+function fit(){const s=document.getElementById("scaler"),w=Math.min(1,(window.innerWidth-24)/794);s.style.transform=`scale(${w})`;s.style.height=(1123*w)+"px";s.style.width=(794*w)+"px"}
+function step(n){M+=n;if(M<0){M=11;Y--}if(M>11){M=0;Y++}build()}
+function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function download(){
+ const busy=document.getElementById("busy");busy.classList.add("on");
+ try{
+  await loadLib();await document.fonts.ready;
+  const sc=document.getElementById("scaler"),old=sc.style.transform;sc.style.transform="none";
+  const el=document.getElementById("sheet");el.querySelectorAll("tr.today").forEach(r=>r.classList.add("was-today"));el.querySelectorAll("tr.today").forEach(r=>r.classList.remove("today"));
+  await html2pdf().set({margin:0,filename:`Naqshbandia-Aslamia-Prayer-Timetable-${MONTHS[M]}-${Y}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2.5,useCORS:true,backgroundColor:"#faf8f2"},jsPDF:{unit:"px",format:[794,1123],orientation:"portrait",hotfixes:["px_scaling"]}}).from(el).save();
+  el.querySelectorAll("tr.was-today").forEach(r=>{r.classList.add("today");r.classList.remove("was-today")});sc.style.transform=old;
+ }catch(e){window.print()}
+ busy.classList.remove("on");
+}
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+document.getElementById("pr").onclick=()=>window.print();
+document.getElementById("dl").onclick=download;
+window.addEventListener("resize",fit);
+fetch("/assets/prayer-times.json").then(r=>r.json()).then(d=>{DATA=d;build();if(q.get("dl")==="1")setTimeout(download,600)});
+})();
+</script>
+</body>
+</html>
