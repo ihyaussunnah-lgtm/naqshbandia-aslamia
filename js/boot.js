@@ -215,3 +215,61 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
+
+/* Home hero slider */
+(function(){
+  function init(){
+    var hx=document.getElementById('hx'); if(!hx||hx.__on) return; hx.__on=1;
+    var rail=hx.querySelector('.hx-rail'), cards=[].slice.call(hx.querySelectorAll('.hx-card')), cur=hx.querySelector('.hx-prog .cur'), bar=hx.querySelector('.hx-prog .bar i'), i=0, n=cards.length, t;
+    function go(k){ i=(k+n)%n; var x=cards[i].offsetLeft-cards[0].offsetLeft; rail.style.transform='translateX('+(-x)+'px)'; cards.forEach(function(c,j){c.classList.toggle('on',j===i)}); cur.textContent=('0'+(i+1)).slice(-2); bar.style.left=(i*100/n)+'%'; bar.style.width=(100/n)+'%'; }
+    function auto(){ clearInterval(t); t=setInterval(function(){go(i+1)},6000) }
+    hx.querySelector('.nx').onclick=function(){go(i+1);auto()};
+    hx.querySelector('.pv').onclick=function(){go(i-1);auto()};
+    var sx=null; rail.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    rail.addEventListener('touchend',function(e){ if(sx===null)return; var d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>40){go(i+(d<0?1:-1));auto()} sx=null });
+    window.addEventListener('resize',function(){go(i)});
+    go(0); auto();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,50)}); else setTimeout(init,50);
+})();
+
+/* Floating phone menu */
+(function(){
+  if (window.__jmnaNav) return; window.__jmnaNav=1;
+  var I={
+    home:'<svg viewBox="0 0 24 24"><path d="M4 20.5V11a8 8 0 0 1 16 0v9.5"/><path d="M12 3V1.6M9.5 20.5v-4.2a2.5 2.5 0 0 1 5 0v4.2M2.5 20.5h19"/></svg>',
+    prayer:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 2"/><path d="M14.8 2.3a3.4 3.4 0 1 0 3.9 4.4 2.8 2.8 0 0 1-3.9-4.4z"/></svg>',
+    events:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m12 12.6.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg>',
+    services:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/><path d="M9.3 12.6h5.4M12 9.9v5.4"/></svg>',
+    more:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.4"/><path d="M17 13.8v6.4M13.8 17h6.4"/></svg>'
+  };
+  var items=[['home','/','Home'],['prayer','/prayer-times','Prayer'],['events','/events','Events'],['services','/services','Services'],['more','/more','More']];
+  var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
+  var map={'/':'home','/home':'home','/index':'home','/prayer-times':'prayer','/timetable':'prayer','/jumuah':'prayer','/livestream':'prayer','/events':'events','/activities':'events','/news':'events','/gallery':'events','/services':'services','/nikah':'services','/funerals':'services','/madrassah':'services','/courses':'services','/community':'services','/islam-for-the-deaf':'services','/sports':'services','/khathams':'services','/adhkar':'services'};
+  var act=map[p]||(/^\/donate/.test(p)?'':'more');
+  var css='.mobile{display:none!important}'+
+  '.fnav{display:none}@media(max-width:800px){'+
+  '.fnav{display:flex;align-items:center;gap:4px;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:rgba(255,253,248,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(6,75,65,.08);border-radius:999px;padding:6px;box-shadow:0 18px 40px -16px rgba(4,44,38,.45),0 2px 6px rgba(4,44,38,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;max-width:calc(100vw - 20px)}'+
+  '.fnav.hide{transform:translate(-50%,130%);opacity:0}'+
+  '.fnav a{display:flex;align-items:center;gap:7px;height:44px;min-width:44px;justify-content:center;border-radius:999px;color:#183b33;padding:0 10px;font:700 13px "DM Sans",sans-serif;white-space:nowrap;transition:background .25s,color .25s}'+
+  '.fnav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}'+
+  '.fnav a span{display:none}'+
+  '.fnav a.on{background:#e3efe6;color:#064b41;padding:0 14px 0 11px;box-shadow:inset 0 0 0 1px rgba(6,75,65,.1)}'+
+  '.fnav a.on span{display:inline}'+
+  '.fnav a.on svg{color:#b86345}'+
+  '.fnav i{width:1px;height:26px;background:#dcd9cc;margin:0 3px;flex:none}'+
+  '.fnav a.give{background:#ffdc68;color:#064b41;padding:0 15px;box-shadow:inset 0 0 0 1px rgba(6,75,65,.08)}'+
+  '.fnav a.give.on{background:#064b41;color:#ffdc68}'+
+  '@media(max-width:370px){.fnav a{padding:0 7px;min-width:40px}.fnav a.on{padding:0 11px 0 9px}.fnav a.give{padding:0 11px}}'+
+  '.wa-fab{bottom:calc(84px + env(safe-area-inset-bottom))!important}'+
+  '}';
+  function mount(){
+    var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+    var n=document.createElement('nav'); n.className='fnav'; n.setAttribute('aria-label','Main');
+    n.innerHTML=items.map(function(it){return '<a href="'+it[1]+'" class="'+(act===it[0]?'on':'')+'"'+(act===it[0]?' aria-current="page"':'')+'>'+I[it[0]]+'<span>'+it[2]+'</span></a>'}).join('')+'<i></i><a class="give'+(/^\/donate/.test(p)?' on':'')+'" href="/donate">Donate</a>';
+    document.body.appendChild(n);
+    var last=window.scrollY;
+    window.addEventListener('scroll',function(){var y=window.scrollY; if(y>last+8&&y>200)n.classList.add('hide'); else if(y<last-8)n.classList.remove('hide'); last=y},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
